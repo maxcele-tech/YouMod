@@ -204,7 +204,12 @@ jobs:
             icon_arg="-k custom_icon.png"
           fi
           cyan -i youtube.ipa -o stage.ipa -uwef *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} $icon_arg
-          
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+    
       - name: Check Mach-O header room (compact if needed)
         run: |
           python3 YouMod/tools/machohdr.py check \
